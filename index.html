@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mental Math Trainer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Math Master</h1>
+            <div class="stats">
+                <span id="score">Score: 0</span>
+                <span id="streak">Streak: 0</span>
+            </div>
+        </header>
+
+        <main>
+            <div id="game-area">
+                <div class="question-box">
+                    <span id="factor1">2</span>
+                    <span class="operator">×</span>
+                    <span id="factor2">2</span>
+                </div>
+                
+                <div class="input-area">
+                    <input type="number" id="answer-input" placeholder="?" inputmode="numeric" autocomplete="off">
+                </div>
+
+                <div class="feedback" id="feedback"></div>
+
+                <div id="explanation" class="explanation hidden"></div>
+
+                <div class="button-group">
+                    <button id="submit-btn">Check</button>
+                    <button id="explain-btn" class="secondary-btn">How?</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+:root {
+    --primary-color: #4a90e2;
+    --success-color: #2ecc71;
+    --error-color: #e74c3c;
+    --bg-color: #f5f7fa;
+    --card-bg: #ffffff;
+    --text-color: #2c3e50;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Prevent scrolling on mobile if possible */
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    background-color: var(--card-bg);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-top: 20px;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    font-size: 16px;
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.question-box {
+    font-size: 64px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.operator {
+    color: var(--primary-color);
+}
+
+.input-area {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+#answer-input {
+    width: 150px;
+    font-size: 48px;
+    text-align: center;
+    border: none;
+    border-bottom: 3px solid var(--primary-color);
+    padding: 10px;
+    outline: none;
+    background: transparent;
+    color: var(--text-color);
+}
+
+#answer-input::placeholder {
+    color: #bdc3c7;
+}
+
+/* Hide number input spinners */
+#answer-input::-webkit-inner-spin-button, 
+#answer-input::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+
+.button-group {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#submit-btn {
+    flex: 2;
+    padding: 15px;
+    font-size: 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.secondary-btn {
+    flex: 1;
+    padding: 15px;
+    font-size: 20px;
+    background-color: #95a5a6;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#submit-btn:active, .secondary-btn:active {
+    transform: scale(0.98);
+}
+
+.feedback {
+    height: 24px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.explanation {
+    background-color: #fcf8e3;
+    border: 1px solid #faebcc;
+    color: #8a6d3b;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+.explanation.hidden {
+    display: none;
+}
+
+
+.feedback.correct {
+    color: var(--success-color);
+}
+
+.feedback.incorrect {
+    color: var(--error-color);
+}
+
+/* Animation for wrong answer */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+@media (min-width: 481px) {
+    .app-container {
+        height: auto;
+        min-height: 600px;
+        border-radius: 20px;
+    }
+}
